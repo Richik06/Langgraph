@@ -4,7 +4,7 @@ from langchain.agents import create_react_agent
 from langchain.tools import tool
 from langchain_community.tools import TavilySearchResults
 import datetime
-from langchain import hub
+from langsmith import Client
 
 llm = ChatOpenAI(
     model="gpt-4o",
@@ -21,6 +21,11 @@ def get_system_time(format: str = "%Y-%m-%d %H:%M:%S"):
 
 tools=[search_tool, get_system_time]
 
-react_prompt=hub.pull("hwchase17/react")
+client = Client()
 
-react_agent_runnable=create_react_agent(tools=tools, model=llm, prompt=react_prompt)
+prompt = client.pull_prompt(
+    "hwchase17/react",
+    dangerously_pull_public_prompt=True
+)
+
+react_agent_runnable=create_react_agent(tools=tools, model=llm, prompt=prompt)
