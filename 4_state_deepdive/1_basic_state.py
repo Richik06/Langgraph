@@ -3,7 +3,7 @@ from langgraph.graph import END, StateGraph
 
 class SimpleState(TypedDict):
     count: int
-    
+    sum:int
 
 
 def increment(state: SimpleState) -> SimpleState: 
